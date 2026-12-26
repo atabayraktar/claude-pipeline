@@ -1,0 +1,28 @@
+{
+  "name": "pro",
+  "about": "Claude Pro ($20): tight limits, Sonnet everywhere, Fable only on explicit /unstuck (usage credits).",
+  "agents": {
+    "planner":          { "model": "sonnet", "effort": "low",    "maxTurns": 8 },
+    "design-director":  { "model": "sonnet", "effort": "medium", "maxTurns": 10 },
+    "developer-next":   { "model": "sonnet", "effort": "low",    "maxTurns": 25 },
+    "developer-shopify":{ "model": "sonnet", "effort": "low",    "maxTurns": 25 },
+    "qa-runner":        { "model": "haiku",  "effort": "low",    "maxTurns": 5 },
+    "design-critic":    { "model": "sonnet", "effort": "medium", "maxTurns": 8 },
+    "repo-analyst":     { "model": "haiku",  "effort": "low",    "maxTurns": 15 },
+    "unstuck":          { "model": "fable",  "effort": "high",   "maxTurns": 15 }
+  },
+  "project": { "model": "sonnet", "effortLevel": "medium", "autocompact": "40" },
+  "budget": {
+    "five_hour": { "economy": 60, "stop": 85 },
+    "seven_day": { "economy": 70, "stop": 90 },
+    "pace_margin": 15,
+    "override_minutes": 60,
+    "allow_when_stop": ["qa-runner"]
+  },
+  "text": {
+    "ROUNDS": "3",
+    "ROUNDS_S": "2",
+    "PLAN_NOTE": "Plan: Pro. Main session stays on Sonnet. Opus only for one stuck fix round (per-call model) or when the user writes 'opus design' in the brief.",
+    "UNSTUCK_RULE": "Fable is NOT in the Pro plan allowance: it runs on paid usage credits from the first message. Before spawning `unstuck`, tell the user in 2 lines that it costs credits, and wait for an explicit yes. Never escalate to it on your own."
+  }
+}

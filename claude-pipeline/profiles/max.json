@@ -1,0 +1,72 @@
+{
+  "name": "max",
+  "about": "Claude Max: generous limits, Opus for planning/design/critique, Sonnet writes code, Fable escalation allowed after the loop fails.",
+  "agents": {
+    "planner": {
+      "model": "opus",
+      "effort": "medium",
+      "maxTurns": 10
+    },
+    "design-director": {
+      "model": "opus",
+      "effort": "high",
+      "maxTurns": 12
+    },
+    "developer-next": {
+      "model": "sonnet",
+      "effort": "medium",
+      "maxTurns": 30
+    },
+    "developer-shopify": {
+      "model": "sonnet",
+      "effort": "medium",
+      "maxTurns": 30
+    },
+    "qa-runner": {
+      "model": "haiku",
+      "effort": "low",
+      "maxTurns": 5
+    },
+    "design-critic": {
+      "model": "opus",
+      "effort": "medium",
+      "maxTurns": 10
+    },
+    "repo-analyst": {
+      "model": "sonnet",
+      "effort": "low",
+      "maxTurns": 15
+    },
+    "unstuck": {
+      "model": "fable",
+      "effort": "high",
+      "maxTurns": 20
+    }
+  },
+  "project": {
+    "model": "opus",
+    "effortLevel": "high",
+    "autocompact": "50"
+  },
+  "budget": {
+    "five_hour": {
+      "economy": 80,
+      "stop": 95
+    },
+    "seven_day": {
+      "economy": 80,
+      "stop": 95
+    },
+    "pace_margin": 25,
+    "override_minutes": 120,
+    "allow_when_stop": [
+      "qa-runner"
+    ]
+  },
+  "text": {
+    "ROUNDS": "5",
+    "ROUNDS_S": "3",
+    "PLAN_NOTE": "Plan: Max. Main session runs on Opus. Do not economize on thinking; the budget hook will tell you when to.",
+    "UNSTUCK_RULE": "On Max, Fable counts toward the plan limits (up to half of the weekly allowance). When the same issue has failed twice and the developer's one opus round has also failed, or after the last round fails: do /unstuck step 1 (write .pipeline/stuck.md first), then spawn `unstuck` yourself without asking, at most once per change; mention it in one line."
+  }
+}

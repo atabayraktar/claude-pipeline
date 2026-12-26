@@ -1,0 +1,14 @@
+# Site brief (fill once, then: /site ~/.claude/templates/brief.md)
+- Mevcut site URL (yenileme ise; bos = sifirdan):
+- Client / brand name:
+- What they do (1-2 sentences):
+- Audience:
+- Tone in 3 words (not "modern" or "clean"):
+- Two sites you like (URL + what you like about each):
+- One site you hate (URL + why):
+- Pages (e.g. home, about, services, contact):
+- Content language(s):
+- Content you already have (text, logo, photos) or "write it":
+- Stack: Next.js | Shopify theme
+- Must-have features (form, blog, shop, booking...):
+- Deadline / anything fixed (domain, colors from the client logo):
