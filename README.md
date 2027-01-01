@@ -1,12 +1,6 @@
-# personal-tools
+# claude-pipeline
 
-Tools I build for my own workflow. Right now there is one, and it's the one I build client websites with.
-
-| Tool | What it does |
-|---|---|
-| [`claude-pipeline`](claude-pipeline) | Turns Claude Code into a small web team: a product owner that delegates to 8 subagents, script-based QA, a token budget guard and a memory of my design taste |
-
-## claude-pipeline
+Turns Claude Code into a small web team: a product owner that delegates to 8 subagents, script-based QA, a token budget guard and a memory of my design taste. I build client websites with it.
 
 You talk to one agent, the PO (product owner). It plans, delegates, checks the results and only comes back to you for decisions. It works on Next.js and Shopify projects, both new sites and existing ones.
 
@@ -22,7 +16,7 @@ You talk to one agent, the PO (product owner). It plans, delegates, checks the r
 
 The number of rounds is capped. If the same issue fails twice in a row, the developer gets one round on a stronger model. If the loop still can't solve it, `/unstuck` hands the problem to the strongest one.
 
-### What's in it
+## What's in it
 
 - **Three ways in:** a new site from a brief, a redesign that carries the old site's content into a new UI, or changes to an existing project without touching its design language
 - **QA without an LLM:** lint, type check, build, taste lint and screenshots run from one plain Node script, plus a content check for redesigns, so checking costs almost no tokens. A separate `seo-check.mjs` covers SEO on a running site
@@ -30,13 +24,13 @@ The number of rounds is capped. If the same issue fails twice in a row, the deve
 - **Taste memory:** hard bans, weighted preferences and an idea bank live in plain Markdown. The design agents read them, and `/feedback` keeps them up to date
 - **Pro and Max profiles:** one flag sets each agent's model, effort and turn limit, plus the budget thresholds
 
-### Quick start
+## Quick start
 
 You need Node.js 18+, Git and [Claude Code](https://claude.com/claude-code).
 
 ```bash
-git clone https://github.com/atabayraktar/personal-tools.git
-cd personal-tools/claude-pipeline
+git clone https://github.com/atabayraktar/claude-pipeline.git
+cd claude-pipeline
 
 # 1. Install agents, commands, skills and hooks into ~/.claude
 node install.mjs global --profile pro      # or: max
@@ -57,9 +51,9 @@ Then open `claude` in the project folder and run `/start`. It looks at the folde
 
 The installer changes `~/.claude`. It backs up files it overwrites as `.bak`, leaves existing taste files and templates alone, and adds its hooks to `settings.json` next to yours. If you already have a status line it stays, and the installer prints the one to use for the budget guard. To try it without touching your setup, point `CLAUDE_HOME` at an empty folder.
 
-For a guided install, give [`SETUP.md`](claude-pipeline/SETUP.md) to Claude Code and ask it to follow the steps. `/taste-init` and `SETUP.md` mention paths from my own machine, so pass your own projects folder instead.
+For a guided install, give [`SETUP.md`](SETUP.md) to Claude Code and ask it to follow the steps. `/taste-init` and `SETUP.md` mention paths from my own machine, so pass your own projects folder instead.
 
-### Commands
+## Commands
 
 | Command | Use it to |
 |---|---|
@@ -75,7 +69,7 @@ For a guided install, give [`SETUP.md`](claude-pipeline/SETUP.md) to Claude Code
 | `/taste-init` | Build the taste profile from past projects |
 | `/skills-wire`, `/skillify` | Assign skills to agents, or turn repeated work into a skill |
 
-### Agents
+## Agents
 
 | Agent | Job |
 |---|---|
@@ -87,9 +81,9 @@ For a guided install, give [`SETUP.md`](claude-pipeline/SETUP.md) to Claude Code
 | `repo-analyst` | Maps an existing project for `/adopt` |
 | `unstuck` | Takes one focused shot at a stuck problem |
 
-Models and limits per agent are in [`profiles/`](claude-pipeline/profiles).
+Models and limits per agent are in [`profiles/`](profiles).
 
-### Layout
+## Layout
 
 ```
 claude-pipeline/
@@ -106,11 +100,11 @@ claude-pipeline/
 └── docs/           guide, retrospectives and technique notes
 ```
 
-### More documentation
+## More documentation
 
 These are in Turkish, except the retrospectives and technique notes:
 
-- [Pipeline reference](claude-pipeline/README.md): budget thresholds, profiles and how each part works
-- [User guide (PDF)](claude-pipeline/docs/Kullanim-Kilavuzu.pdf): diagrams and a sample project
-- [Hypercasual design notes (PDF)](claude-pipeline/docs/Hypercasual-Tasarim-Notlari.pdf): ideas for a similar pipeline for mobile games
-- [Retrospectives](claude-pipeline/docs/retros) and [technique notes](claude-pipeline/docs/techniques)
+- [Pipeline reference](docs/REFERENCE.md): budget thresholds, profiles and how each part works
+- [User guide (PDF)](docs/Kullanim-Kilavuzu.pdf): diagrams and a sample project
+- [Hypercasual design notes (PDF)](docs/Hypercasual-Tasarim-Notlari.pdf): ideas for a similar pipeline for mobile games
+- [Retrospectives](docs/retros) and [technique notes](docs/techniques)
